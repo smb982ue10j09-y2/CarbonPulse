@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbonPulse | AI-Powered Carbon Emission Calculation Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #34d399;
+            --secondary-color: #3b82f6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --gray-color: #6b7280;
+            --gray-light: #e5e7eb;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #dcfce7 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 30px;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+        }
+        
+        .section-title span {
+            color: var(--primary-color);
+        }
+        
+        .product-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .product-image {
+            background: linear-gradient(45deg, #d1fae5, #dbeafe);
+            border-radius: 12px;
+            padding: 30px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .product-description h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .product-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--primary-color);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        /* Technology Diagram */
+        .tech-diagram {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+        
+        .diagram-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 40px;
+        }
+        
+        .diagram-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-light);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 20%;
+        }
+        
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+        
+        /* Impact Section */
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Team Section */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .team-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-img {
+            height: 400px;
+            background-color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+        
+        .team-info {
+            padding: 25px;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .comparison-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        
+        .highlight {
+            background-color: rgba(16, 185, 129, 0.1) !important;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-intro {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .diagram-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .diagram-steps:before {
+                display: none;
+            }
+            
+            .step {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 180px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <span>CarbonPulse</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#product">Product</a></li>
+                    <li><a href="#tech">Technology</a></li>
+                    <li><a href="#impact">Impact</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#comparison">Advantages</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contact" class="cta-button">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate hidden">CarbonPulse</h1>
+            <div class="tagline animate hidden">TurboTax for Carbon Emissions</div>
+            <p class="animate hidden">An AI-powered carbon emission calculation platform designed for non-standardized products. Delivering fast, accurate, and affordable carbon accounting for SMEs, retailers, and businesses requiring carbon certifications.</p>
+            <a href="#product" class="cta-button animate hidden">Explore Product <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Product Introduction -->
+    <section class="section" id="product">
+        <div class="container">
+            <h2 class="section-title animate hidden">Product <span>CarbonPulse Platform</span></h2>
+            
+            <div class="product-intro">
+                <div class="product-image animate hidden">
+                    <img src="images/ai.jpg" alt="AI Carbon Calculation Platform Interface" style="max-width: 100%; height: auto; object-fit: contain;">
+                </div>
+                
+                <div class="product-description animate hidden">
+                    <h3>Making Carbon Calculation as Simple as Online Shopping</h3>
+                    <p>CarbonPulse is a revolutionary AI-powered carbon emission calculation platform designed specifically for SMEs, retailers, and businesses requiring carbon certifications. We leverage vector databases, large language models, and OCR technology to rapidly identify and compute carbon emissions for non-standardized products.</p>
+                    <p>Traditional carbon consulting services like EcoAct (charging $5,000+ per non-standard product report) or Deloitte's carbon consulting (taking weeks and costing tens of thousands) are expensive and time-consuming. Our solution is flexible, precise, and affordable—delivering results in minutes for just a few dollars.</p>
+                    <p>Users simply input operational data (such as energy consumption, transportation activity, procurement records, and production volumes) through a streamlined digital interface. The AI model processes this information by mapping activities to relevant emissions factors stored in our database, adjusting for geographic, sectoral, and operational context, and finally generates an accredited carbon emissions report aligned with international frameworks.</p>
+                </div>
+            </div>
+            
+            <div class="product-features">
+                <div class="feature-card animate hidden">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>5-10 minute compliance-ready reports, saving over 80% time compared to traditional weeks-long timelines</p>
+                </div>
+                
+                <div class="feature-card animate hidden">
+                    <div class="feature-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Extremely Affordable</h3>
+                    <p>Marginal cost of only $0.10 per calculation, saving 70-90% compared to traditional consulting</p>
+                </div>
+                
+                <div class="feature-card animate hidden">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Dual-Standard Compatible</h3>
+                    <p>Built-in integration of international frameworks and China policies, meeting cross-border enterprise needs</p>
+                </div>
+                
+                <div class="feature-card animate hidden">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Recognition</h3>
+                    <p>OCR + LLM technology parses non-standardized product data, handling handwritten specifications and niche service descriptions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="section" id="tech" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title animate hidden">Technology <span>AI-Driven Innovation</span></h2>
+            
+            <div class="tech-diagram animate hidden">
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--dark-color);">Three Steps to Carbon Footprint Calculation</h3>
+                
+                <div class="diagram-steps">
+                    <div class="step">
+                        <div class="step-circle">1</div>
+                        <h4>Data Collection</h4>
+                        <p>OCR technology + LLM models parse unstructured product data</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <h4>Intelligent Matching</h4>
+                        <p>Vector database rapidly matches global carbon emission factors</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <h4>Report Generation</h4>
+                        <p>AI engine generates compliant carbon reports supporting international standards</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <h4>Dual Certification</h4>
+                        <p>Simultaneously meets international frameworks and China policy requirements</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-description animate hidden" style="margin-top: 50px;">
+                <h3>Core Technological Advantages</h3>
+                <p>The core novelty lies in the integration of artificial intelligence into carbon emissions evaluation for SMEs. While carbon accounting tools exist, most are either manual, consultant-driven services that are cost-prohibitive for small firms, or simplistic calculators that lack credibility. Our innovation bridges that gap by embedding advanced AI reasoning into a system tailored specifically to the operational realities of smaller enterprises.</p>
+                <p>Proprietary aspects include the dedicated AI model architecture, which is optimized for incomplete or heterogeneous SME data, and a unique carbon factor integration logic that dynamically selects, weights, and updates emissions factors based on sector, geography, and reporting purpose.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="section" id="impact">
+        <div class="container">
+            <h2 class="section-title animate hidden">Impact <span>Business Value & Social Benefit</span></h2>
+            
+            <div class="product-description animate hidden">
+                <h3>Why Choose CarbonPulse?</h3>
+                <p>At the individual user level, the platform empowers SMEs to participate meaningfully in sustainability initiatives. Quantitatively, users can expect cost reductions of 70-90% compared to traditional consulting-based carbon audits, and time savings of over 80%. Qualitatively, access to accredited carbon emissions reports enhances credibility with regulators, investors, and customers.</p>
+                <p>At a broader societal level, the innovation expands the scope of carbon emissions evaluation to include the vast majority of businesses that currently remain unmeasured, contributing to more accurate climate monitoring and accelerated progress toward global decarbonization goals.</p>
+            </div>
+            
+            <div class="impact-stats">
+                <div class="stat-card animate hidden">
+                    <div class="stat-number">90%</div>
+                    <p>SMEs as percentage of global businesses</p>
+                </div>
+                
+                <div class="stat-card animate hidden">
+                    <div class="stat-number">1%</div>
+                    <p>Traditional consulting cost vs our cost</p>
+                </div>
+                
+                <div class="stat-card animate hidden">
+                    <div class="stat-number">5-10 min</div>
+                    <p>Report generation time</p>
+                </div>
+                
+                <div class="stat-card animate hidden">
+                    <div class="stat-number">95%+</div>
+                    <p>Standard alignment accuracy rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section" id="team" style="background-color: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title animate hidden">Our Team <span>Core Strengths</span></h2>
+            
+            <div class="team-members">
+                <div class="team-card animate hidden">
+                    <div class="team-img">
+                        <img src="images/zhicheng.jpg" alt="CEO">
+                    </div>
+                    <div class="team-info">
+                        <h3>CEO</h3>
+                        <p>With a strong background in AI and programming, through systematic learning from basic algorithms to machine learning and vector database construction. When reviewing national development guidelines, I noticed AI and carbon emissions both listed as strategic priorities, sparking the idea for this platform. Responsible for strategy, business development, and fundraising.</p>
+                    </div>
+                </div>
+
+                <div class="team-card animate hidden">
+                    <div class="team-img">
+                        <img src="images/xinhai.jpg" alt="CTO Xin Hai">
+                    </div>
+                    <div class="team-info">
+                        <h3>CTO Xin Hai</h3>
+                        <p>Serving as CTO, responsible for technical architecture, AI model optimization, and system integration. Possesses expertise in deep learning, vector databases, and large language models. Committed to solving complex environmental issues through technological innovation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-description animate hidden" style="margin-top: 50px; text-align: center;">
+                <h3>Our Mission</h3>
+                <p>Our complementary skills and shared commitment to environmental technology drive our mission forward. We believe that through technological innovation, we can democratize carbon footprint calculation, enabling businesses of all sizes to participate in global emission reduction efforts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitive Advantages -->
+    <section class="section" id="comparison">
+        <div class="container">
+            <h2 class="section-title animate hidden">Competitive Advantages <span>vs Traditional Solutions</span></h2>
+            
+            <table class="comparison-table animate hidden">
+                <thead>
+                    <tr>
+                        <th>Comparison Dimension</th>
+                        <th>CarbonPulse (Our Solution)</th>
+                        <th>Traditional Consulting (e.g., EcoAct)</th>
+                        <th>Industrial Tools (e.g., Snowdragon)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cost</td>
+                        <td class="highlight">$0.10 per calculation (marginal cost)</td>
+                        <td>$5,000+ per report</td>
+                        <td>HKD 80,000-150,000 per report</td>
+                    </tr>
+                    <tr>
+                        <td>Time</td>
+                        <td class="highlight">5-10 minutes</td>
+                        <td>Several weeks</td>
+                        <td>1-2 weeks</td>
+                    </tr>
+                    <tr>
+                        <td>Target Customers</td>
+                        <td class="highlight">SMEs, non-standardized products</td>
+                        <td>Large enterprises</td>
+                        <td>Industrial clients (cement, steel)</td>
+                    </tr>
+                    <tr>
+                        <td>Technology Core</td>
+                        <td class="highlight">AI + Vector Database + OCR</td>
+                        <td>Manual consulting</td>
+                        <td>Standardized industrial calculation</td>
+                    </tr>
+                    <tr>
+                        <td>Dual-Standard Compatibility</td>
+                        <td class="highlight">✓ International + China policies</td>
+                        <td>✗ Typically international only</td>
+                        <td>✗ Industrial standards only</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="product-description animate hidden" style="margin-top: 50px;">
+                <h3>Market Positioning & Competitive Advantages</h3>
+                <p>We position ourselves as the critical enabler in the three-layer ecosystem: First, standards setters (e.g., GHG Protocol) define disclosure rules. Second, reporting providers—our position—translate company activity data into standardized emissions inventories. Third, distribution and evaluation platforms publish these metrics for procurement, compliance, and consumer decision-making.</p>
+                <p>Our unfair advantages include: Proprietary vector database with tens of thousands of carbon factors; AI model fine-tuned for non-standardized product terminology; Built-in dual-standard integration unavailable in competing products; Trade secrets in carbon factor methodology and algorithm optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Fundraising -->
+    <section class="section" id="contact" style="background-color: var(--dark-color); color: white;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Contact Us <span>Co-create a Green Future</span></h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px;">
+                <div class="animate hidden">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-light);">Fundraising Needs</h3>
+                    <p>We are seeking $800,000 in seed funding to achieve key milestones over the next 18 months:</p>
+                    <ul style="margin-top: 20px; margin-left: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>45% ($360,000)</strong> - Technology development and AI model optimization</li>
+                        <li style="margin-bottom: 10px;"><strong>25% ($200,000)</strong> - Market expansion and pilot customer acquisition</li>
+                        <li style="margin-bottom: 10px;"><strong>20% ($160,000)</strong> - Official certification pursuit</li>
+                        <li style="margin-bottom: 10px;"><strong>10% ($80,000)</strong> - Core team salaries, patent applications, and daily operations</li>
+                    </ul>
+                </div>
+                
+                <div class="animate hidden">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-light);">Contact Information</h3>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Technology Innovation Park, Guangzhou, China</p>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-phone" style="margin-right: 10px;"></i> 18601684378</p>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> s25844.lin@stu.scie.com.cn</p>
+                    <p style="margin-bottom: 15px;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> sean_teacher@hotmail.com</p>
+
+                    <a href="#contact" class="cta-button" style="margin-top: 20px; display: inline-block;">Request Detailed Business Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i> CarbonPulse
+                    </div>
+                    <p>AI-powered carbon emission calculation platform designed for non-standardized products, democratizing carbon calculation to enable every business to participate in global emission reduction efforts.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#product">Product</a></li>
+                        <li><a href="#tech">Technology</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#team">Team</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Business Model</h4>
+                    <ul>
+                        <li><a href="#comparison">Competitive Advantages</a></li>
+                        <li><a href="#contact">Fundraising Needs</a></li>
+                        <li><a href="#contact">Contact Information</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CarbonPulse AI-Powered Carbon Emission Calculation Platform. All rights reserved.</p>
+                <p style="margin-top: 10px;">Platform data based on global carbon emission factor databases. Calculation results are for reference only; specific certification requires combination with official certification bodies.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        entry.target.classList.remove('hidden');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements that need animation
+            document.querySelectorAll('.hidden').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Initialize some elements as visible
+            document.querySelectorAll('.hero h1, .hero .tagline, .hero p, .hero .cta-button').forEach(el => {
+                el.classList.add('animate');
+                el.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
